@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "826840557937",
+    "project_id": "wacana-style-tools",
+    "storage_bucket": "wacana-style-tools.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:826840557937:android:32520a7534ac16eccceed0",
+        "android_client_info": {
+          "package_name": "com.example.wacana_style_tools"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "826840557937-r3q4qbbh0rnprsosuf9ihvjicaqvdie7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC43F5inxCEyTRAkOfu43KiL8zVmwFLviM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "826840557937-r3q4qbbh0rnprsosuf9ihvjicaqvdie7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "826840557937-v8kclsidgql6bs24fqhj5aeo83ge4m3k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.wacanaStyleTools"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
