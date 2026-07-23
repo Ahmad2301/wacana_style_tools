@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../providers/user_provider.dart';
 import '../../../models/touring.dart';
 import '../../../providers/providers.dart';
+import '../../touring/live_touring_screen.dart';
 import 'widgets/tool_card.dart';
 import 'widgets/notification_card.dart';
 import 'widgets/touring_card.dart';
@@ -244,7 +245,7 @@ class HomeScreen extends ConsumerWidget {
             icon: tools[index].icon,
             title: tools[index].label,
             onTap: () {
-              // Handle navigation
+              _handleToolNavigation(context, tools[index].label);
             },
           );
         },
@@ -334,6 +335,20 @@ class HomeScreen extends ConsumerWidget {
           )
           .toList(),
     );
+  }
+
+  void _handleToolNavigation(BuildContext context, String label) {
+    switch (label) {
+      case 'Live Lokasi':
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LiveTouringScreen()),
+        );
+        break;
+      // Tools lain akan ditambahkan kemudian
+      default:
+        break;
+    }
   }
 }
 

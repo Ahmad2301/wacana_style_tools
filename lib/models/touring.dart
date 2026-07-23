@@ -86,6 +86,39 @@ class TouringMember {
 }
 
 /// Model utama untuk Touring
+/// Visibility touring
+enum TouringVisibility {
+  public,
+  private;
+
+  String get value {
+    switch (this) {
+      case TouringVisibility.public:
+        return FirestoreFields.visibilityPublic;
+      case TouringVisibility.private:
+        return FirestoreFields.visibilityPrivate;
+    }
+  }
+
+  static TouringVisibility fromString(String? visibility) {
+    switch (visibility) {
+      case 'public':
+        return TouringVisibility.public;
+      default:
+        return TouringVisibility.private;
+    }
+  }
+
+  String get label {
+    switch (this) {
+      case TouringVisibility.public:
+        return 'Publik';
+      case TouringVisibility.private:
+        return 'Privat';
+    }
+  }
+}
+
 class Touring {
   final String touringId;
   final String title;
@@ -95,10 +128,14 @@ class Touring {
   final GeoPoint? meetingPointGeo;
   final String ownerUid;
   final TouringStatus status;
+  final TouringVisibility visibility;
   final DateTime startTime;
   final DateTime? endTime;
+  final DateTime? date;
+  final DateTime? departureTime;
   final int maxMembers;
   final List<GeoPoint>? route;
+  final GeoPoint? destinationGeo;
   final int memberCount;
   final DateTime createdAt;
 
@@ -111,10 +148,14 @@ class Touring {
     this.meetingPointGeo,
     required this.ownerUid,
     this.status = TouringStatus.planning,
+    this.visibility = TouringVisibility.public,
     required this.startTime,
     this.endTime,
+    this.date,
+    this.departureTime,
     this.maxMembers = 20,
     this.route,
+    this.destinationGeo,
     this.memberCount = 0,
     required this.createdAt,
   });
@@ -138,14 +179,20 @@ class Touring {
       meetingPointGeo: data[FirestoreFields.meetingPointGeo] as GeoPoint?,
       ownerUid: (data[FirestoreFields.ownerUid] ?? '').toString(),
       status: TouringStatus.fromString(data[FirestoreFields.status] as String?),
+      visibility: TouringVisibility.fromString(
+        data[FirestoreFields.visibility] as String?,
+      ),
       startTime: tsToDate(data[FirestoreFields.startTime]) ?? DateTime.now(),
       endTime: tsToDate(data[FirestoreFields.endTime]),
+      date: tsToDate(data[FirestoreFields.date]),
+      departureTime: tsToDate(data[FirestoreFields.departureTime]),
       maxMembers: (data[FirestoreFields.maxMembers] ?? 20) as int,
       route: data[FirestoreFields.route] != null
           ? (data[FirestoreFields.route] as List<dynamic>)
                 .map((e) => e as GeoPoint)
                 .toList()
           : null,
+      destinationGeo: data[FirestoreFields.destinationGeo] as GeoPoint?,
       memberCount:
           (data[FirestoreFields.members] as List<dynamic>?)?.length ?? 0,
       createdAt: tsToDate(data[FirestoreFields.createdAt]) ?? DateTime.now(),
@@ -163,11 +210,17 @@ class Touring {
         FirestoreFields.meetingPointGeo: meetingPointGeo,
       FirestoreFields.ownerUid: ownerUid,
       FirestoreFields.status: status.value,
+      FirestoreFields.visibility: visibility.value,
       FirestoreFields.startTime: Timestamp.fromDate(startTime),
       if (endTime != null)
         FirestoreFields.endTime: Timestamp.fromDate(endTime!),
+      if (date != null) FirestoreFields.date: Timestamp.fromDate(date!),
+      if (departureTime != null)
+        FirestoreFields.departureTime: Timestamp.fromDate(departureTime!),
       FirestoreFields.maxMembers: maxMembers,
       if (route != null) FirestoreFields.route: route,
+      if (destinationGeo != null)
+        FirestoreFields.destinationGeo: destinationGeo,
       FirestoreFields.createdAt: Timestamp.fromDate(createdAt),
     };
   }
@@ -181,10 +234,14 @@ class Touring {
     GeoPoint? meetingPointGeo,
     String? ownerUid,
     TouringStatus? status,
+    TouringVisibility? visibility,
     DateTime? startTime,
     DateTime? endTime,
+    DateTime? date,
+    DateTime? departureTime,
     int? maxMembers,
     List<GeoPoint>? route,
+    GeoPoint? destinationGeo,
     int? memberCount,
     DateTime? createdAt,
   }) {
@@ -197,10 +254,14 @@ class Touring {
       meetingPointGeo: meetingPointGeo ?? this.meetingPointGeo,
       ownerUid: ownerUid ?? this.ownerUid,
       status: status ?? this.status,
+      visibility: visibility ?? this.visibility,
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
+      date: date ?? this.date,
+      departureTime: departureTime ?? this.departureTime,
       maxMembers: maxMembers ?? this.maxMembers,
       route: route ?? this.route,
+      destinationGeo: destinationGeo ?? this.destinationGeo,
       memberCount: memberCount ?? this.memberCount,
       createdAt: createdAt ?? this.createdAt,
     );

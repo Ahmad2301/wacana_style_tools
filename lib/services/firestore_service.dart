@@ -351,7 +351,201 @@ class FirestoreService {
     return snap.docs.map((doc) => doc.data()).toList();
   }
 
+  // ===================== LIVE LOCATION METHODS =====================
+
+  /// Update lokasi anggota di subcollection members
+  Future<void> updateMemberLocation({
+    required String touringId,
+    required String uid,
+    required double latitude,
+    required double longitude,
+    String memberStatus = FirestoreFields.memberStatusActive,
+    double? speed,
+    double? heading,
+    double? batteryLevel,
+    bool? isOffRoute,
+    int? stoppedDuration,
+    bool? isAtMeetingPoint,
+    bool? isAtDestination,
+  }) async {
+    final updateData = <String, dynamic>{
+      FirestoreFields.latitude: latitude,
+      FirestoreFields.longitude: longitude,
+      FirestoreFields.lastUpdate: Timestamp.now(),
+      FirestoreFields.memberStatus: memberStatus,
+    };
+
+    if (speed != null) updateData[FirestoreFields.speed] = speed;
+    if (heading != null) updateData[FirestoreFields.heading] = heading;
+    if (batteryLevel != null) {
+      updateData[FirestoreFields.batteryLevel] = batteryLevel;
+    }
+    if (isOffRoute != null) {
+      updateData[FirestoreFields.isOffRoute] = isOffRoute;
+    }
+    if (stoppedDuration != null) {
+      updateData[FirestoreFields.stoppedDuration] = stoppedDuration;
+    }
+    if (isAtMeetingPoint != null) {
+      updateData[FirestoreFields.isAtMeetingPoint] = isAtMeetingPoint;
+    }
+    if (isAtDestination != null) {
+      updateData[FirestoreFields.isAtDestination] = isAtDestination;
+    }
+
+    await _members(touringId).doc(uid).update(updateData);
+  }
+
+  /// Stream lokasi semua anggota dalam touring
+  Stream<QuerySnapshot<Map<String, dynamic>>> memberLocationStream(
+    String touringId,
+  ) {
+    return _members(touringId).snapshots();
+  }
+
+  /// Simpan riwayat lokasi
+  Future<void> saveLocationHistory({
+    required String touringId,
+    required String uid,
+    required double latitude,
+    required double longitude,
+    double speed = 0,
+    double heading = 0,
+  }) async {
+    await _tourings
+        .doc(touringId)
+        .collection(FirestoreFields.locationHistory)
+        .add({
+          FirestoreFields.uid: uid,
+          FirestoreFields.latitude: latitude,
+          FirestoreFields.longitude: longitude,
+          FirestoreFields.speed: speed,
+          FirestoreFields.heading: heading,
+          FirestoreFields.timestamp: Timestamp.now(),
+        });
+  }
+
+  /// Dapatkan riwayat lokasi anggota
+  Stream<QuerySnapshot<Map<String, dynamic>>> locationHistoryStream({
+    required String touringId,
+    required String uid,
+    int limit = 50,
+  }) {
+    return _tourings
+        .doc(touringId)
+        .collection(FirestoreFields.locationHistory)
+        .where(FirestoreFields.uid, isEqualTo: uid)
+        .orderBy(FirestoreFields.timestamp, descending: true)
+        .limit(limit)
+        .snapshots();
+  }
+
+  /// Cek apakah invite code sudah digunakan
+  Future<bool> isInviteCodeTaken(String code) async {
+    final snap = await _tourings
+        .where(FirestoreFields.inviteCode, isEqualTo: code)
+        .limit(1)
+        .get();
+    return snap.docs.isNotEmpty;
+  }
+
+  /// Cari touring berdasarkan invite code
+  Future<Map<String, dynamic>?> findTouringByInviteCode(String code) async {
+    final snap = await _tourings
+        .where(FirestoreFields.inviteCode, isEqualTo: code)
+        .limit(1)
+        .get();
+    if (snap.docs.isEmpty) return null;
+    return snap.docs.first.data();
+  }
+
+  /// Mendapatkan touring publik yang aktif (untuk daftar publik)
+  Future<List<Map<String, dynamic>>> getPublicTourings({int limit = 20}) async {
+    final snap = await _tourings
+        .where(
+          FirestoreFields.status,
+          whereIn: [
+            FirestoreFields.statusPlanning,
+            FirestoreFields.statusOngoing,
+          ],
+        )
+        .orderBy(FirestoreFields.createdAt, descending: true)
+        .limit(limit)
+        .get();
+    return snap.docs.map((doc) => doc.data()).toList();
+  }
+
   // ===================== GENERAL PURPOSE =====================
+
+  // ===================== CHECKPOINT METHODS (NEW) =====================
+
+  CollectionReference<Map<String, dynamic>> _checkpoints(String touringId) =>
+      _tourings.doc(touringId).collection(AppConstants.checkpointsCollection);
+
+  Future<String> createCheckpoint({
+    required String touringId,
+    required String name,
+    required String type,
+    required double latitude,
+    required double longitude,
+    required String createdBy,
+  }) async {
+    final docRef = await _checkpoints(touringId).add({
+      'touringId': touringId,
+      'name': name,
+      'type': type,
+      'latitude': latitude,
+      'longitude': longitude,
+      'createdBy': createdBy,
+      'createdAt': FieldValue.serverTimestamp(),
+      'isActive': true,
+    });
+    await docRef.update({'checkpointId': docRef.id});
+    return docRef.id;
+  }
+
+  Stream<QuerySnapshot<Map<String, dynamic>>> checkpointsStream(
+    String touringId,
+  ) {
+    return _checkpoints(touringId)
+        .where('isActive', isEqualTo: true)
+        .orderBy('createdAt', descending: false)
+        .snapshots();
+  }
+
+  Future<void> deactivateCheckpoint({
+    required String touringId,
+    required String checkpointId,
+  }) async {
+    await _checkpoints(touringId).doc(checkpointId).update({'isActive': false});
+  }
+
+  // ===================== WAYPOINT & ROUTE METHODS (NEW) =====================
+
+  Future<void> updateWaypoints({
+    required String touringId,
+    required List<Map<String, dynamic>> waypoints,
+  }) async {
+    await _tourings.doc(touringId).update({
+      FirestoreFields.waypoints: waypoints,
+    });
+  }
+
+  Future<void> updateRoutePolyline({
+    required String touringId,
+    required List<GeoPoint> polyline,
+    double? estimatedDistance,
+    int? estimatedDuration,
+  }) async {
+    final data = <String, dynamic>{FirestoreFields.routePolyline: polyline};
+    if (estimatedDistance != null) {
+      data[FirestoreFields.estimatedDistance] = estimatedDistance;
+    }
+    if (estimatedDuration != null) {
+      data[FirestoreFields.estimatedDuration] = estimatedDuration;
+    }
+    await _tourings.doc(touringId).update(data);
+  }
 
   /// Mendapatkan referensi koleksi dinamis
   CollectionReference<Map<String, dynamic>> collection(String name) {
