@@ -18,7 +18,6 @@ class TabRouteWidget extends ConsumerWidget {
   const TabRouteWidget({super.key, required this.touringId});
 
   static const Color _primaryRed = Color(0xFFE53935);
-  static const Color _white = Colors.white;
   static const Color _cardBg = Color(0xFFF5F5F5);
   static const Color _textDark = Color(0xFF212121);
   static const Color _textLight = Color(0xFF757575);
@@ -71,22 +70,6 @@ class TabRouteWidget extends ConsumerWidget {
                       color: _primaryRed.withValues(alpha: 0.3),
                     ),
                     // Waypoints placeholder
-                    if (false) // TODO: implement waypoints
-                      Column(
-                        children: [
-                          _buildRoutePoint(
-                            icon: Icons.flag_outlined,
-                            color: Colors.orange,
-                            label: 'Waypoint',
-                            value: 'Waypoint',
-                          ),
-                          Container(
-                            width: 2,
-                            height: 30,
-                            color: _primaryRed.withValues(alpha: 0.3),
-                          ),
-                        ],
-                      ),
                     // Destination
                     _buildRoutePoint(
                       icon: Icons.location_on_rounded,

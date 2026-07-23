@@ -5,7 +5,6 @@ import '../../../config/firestore_fields.dart';
 import '../../../providers/live_location_provider.dart';
 import '../../../providers/user_provider.dart';
 import '../../../services/live_location_service.dart';
-import '../../../providers/providers.dart';
 
 /// Tab Anggota
 ///

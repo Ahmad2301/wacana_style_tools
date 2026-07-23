@@ -131,8 +131,6 @@ class Touring {
   final TouringVisibility visibility;
   final DateTime startTime;
   final DateTime? endTime;
-  final DateTime? date;
-  final DateTime? departureTime;
   final int maxMembers;
   final List<GeoPoint>? route;
   final GeoPoint? destinationGeo;
@@ -151,8 +149,6 @@ class Touring {
     this.visibility = TouringVisibility.public,
     required this.startTime,
     this.endTime,
-    this.date,
-    this.departureTime,
     this.maxMembers = 20,
     this.route,
     this.destinationGeo,
@@ -184,8 +180,6 @@ class Touring {
       ),
       startTime: tsToDate(data[FirestoreFields.startTime]) ?? DateTime.now(),
       endTime: tsToDate(data[FirestoreFields.endTime]),
-      date: tsToDate(data[FirestoreFields.date]),
-      departureTime: tsToDate(data[FirestoreFields.departureTime]),
       maxMembers: (data[FirestoreFields.maxMembers] ?? 20) as int,
       route: data[FirestoreFields.route] != null
           ? (data[FirestoreFields.route] as List<dynamic>)
@@ -214,9 +208,6 @@ class Touring {
       FirestoreFields.startTime: Timestamp.fromDate(startTime),
       if (endTime != null)
         FirestoreFields.endTime: Timestamp.fromDate(endTime!),
-      if (date != null) FirestoreFields.date: Timestamp.fromDate(date!),
-      if (departureTime != null)
-        FirestoreFields.departureTime: Timestamp.fromDate(departureTime!),
       FirestoreFields.maxMembers: maxMembers,
       if (route != null) FirestoreFields.route: route,
       if (destinationGeo != null)
@@ -237,8 +228,6 @@ class Touring {
     TouringVisibility? visibility,
     DateTime? startTime,
     DateTime? endTime,
-    DateTime? date,
-    DateTime? departureTime,
     int? maxMembers,
     List<GeoPoint>? route,
     GeoPoint? destinationGeo,
@@ -257,8 +246,6 @@ class Touring {
       visibility: visibility ?? this.visibility,
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
-      date: date ?? this.date,
-      departureTime: departureTime ?? this.departureTime,
       maxMembers: maxMembers ?? this.maxMembers,
       route: route ?? this.route,
       destinationGeo: destinationGeo ?? this.destinationGeo,

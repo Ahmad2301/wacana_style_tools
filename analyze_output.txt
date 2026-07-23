@@ -1,0 +1,118 @@
+Analyzing wacana_style_tools...                                 
+
+   info - The file name 'SplashScreen.dart' isn't a lower_case_with_underscores identifier - lib\SplashScreen.dart:1:1 - file_names
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\SplashScreen.dart:413:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\SplashScreen.dart:495:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\daftar.dart:126:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\login.dart:144:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\login.dart:185:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\main.dart:84:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login\login_screen.dart:277:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login\login_screen.dart:279:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login\login_screen.dart:282:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login\login_screen.dart:319:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login\login_screen.dart:333:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:183:55 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:349:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:351:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:354:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:391:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register\register_screen.dart:405:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard\home\widgets\touring_card.dart:28:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard\home\widgets\touring_card.dart:115:29 - deprecated_member_use
+   info - Statements in an if should be enclosed in a block - lib\screens\dashboard\profile\profile_screen.dart:191:25 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\dashboard\profile\profile_screen.dart:265:54 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard\profile\settings_screen.dart:91:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard\profile\settings_screen.dart:145:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard\profile\settings_screen.dart:185:32 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\dashboard\profile\settings_screen.dart:203:9 - deprecated_member_use
+   info - 'onPopPage' is deprecated and shouldn't be used. Use onDidRemovePage instead. This feature was deprecated after v3.16.0-17.0.pre - lib\screens\splash\route_guard.dart:63:7 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\splash\splash_screen.dart:396:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\splash\splash_screen.dart:464:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\create_touring_screen.dart:431:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\create_touring_screen.dart:475:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\create_touring_screen.dart:648:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\create_touring_screen.dart:701:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\join_touring_screen.dart:182:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\join_touring_screen.dart:223:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\join_touring_screen.dart:290:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\join_touring_screen.dart:406:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\join_touring_screen.dart:441:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\live_touring_screen.dart:36:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\live_touring_screen.dart:105:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\live_touring_screen.dart:135:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\live_touring_screen.dart:147:36 - deprecated_member_use
+   info - The private field _currentStreet could be 'final' - lib\screens\touring\navigation_screen.dart:57:10 - prefer_final_fields
+   info - The private field _nextInstruction could be 'final' - lib\screens\touring\navigation_screen.dart:58:10 - prefer_final_fields
+   info - The private field _nextInstructionDistance could be 'final' - lib\screens\touring\navigation_screen.dart:59:10 - prefer_final_fields
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\navigation_screen.dart:203:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_chat_screen.dart:94:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_chat_screen.dart:131:52 - deprecated_member_use
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\screens\touring\touring_chat_screen.dart:164:30 - sized_box_for_whitespace
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_gallery_screen.dart:43:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_members_screen.dart:188:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_playlist_screen.dart:19:33 - deprecated_member_use
+warning - Unused import: 'dart:async' - lib\screens\touring\touring_room_screen.dart:1:8 - unused_import
+warning - Unused import: '../../services/live_location_service.dart' - lib\screens\touring\touring_room_screen.dart:16:8 - unused_import
+warning - The value of the field '_isLiveActive' isn't used - lib\screens\touring\touring_room_screen.dart:38:8 - unused_field
+warning - The declaration '_showConvoyOverview' isn't referenced - lib\screens\touring\touring_room_screen.dart:257:8 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:366:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:404:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:571:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:585:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:649:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:666:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_room_screen.dart:683:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\touring\touring_sos_screen.dart:33:38 - deprecated_member_use
+warning - Unused import: 'dart:math' - lib\services\convoy_service.dart:1:8 - unused_import
+warning - The declaration '_updateEta' isn't referenced - lib\services\navigation_service.dart:322:16 - unused_element
+   info - Use 'isNotEmpty' instead of 'length' to test whether the collection is empty - lib\services\navigation_service.dart:406:9 - prefer_is_empty
+   info - Use 'isNotEmpty' instead of 'length' to test whether the collection is empty - lib\services\navigation_service.dart:410:9 - prefer_is_empty
+warning - The value of the field '_locationService' isn't used - lib\services\tracking_service.dart:6:29 - unused_field
+warning - The value of the field '_lastUpdateTime' isn't used - lib\services\tracking_service.dart:15:13 - unused_field
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\compass_widget.dart:26:35 - deprecated_member_use
+warning - Unused import: '../../providers/providers.dart' - lib\widgets\touring\convoy_overview_sheet.dart:7:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\convoy_overview_sheet.dart:71:42 - deprecated_member_use
+warning - The value of the local variable 'totalDistance' isn't used - lib\widgets\touring\convoy_overview_sheet.dart:119:26 - unused_local_variable
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\touring\convoy_overview_sheet.dart:209:48 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null - lib\widgets\touring\convoy_overview_sheet.dart:217:47 - unnecessary_non_null_assertion
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\convoy_overview_sheet.dart:282:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\convoy_overview_sheet.dart:331:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\convoy_overview_sheet.dart:377:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\convoy_overview_sheet.dart:379:41 - deprecated_member_use
+   info - Use interpolation to compose strings and values - lib\widgets\touring\dialogs\checkpoint_sheet.dart:207:25 - prefer_interpolation_to_compose_strings
+   info - The private field _waypoints could be 'final' - lib\widgets\touring\dialogs\route_planner_sheet.dart:45:30 - prefer_final_fields
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\location_search_delegate.dart:72:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\location_search_delegate.dart:131:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\location_search_delegate.dart:158:38 - deprecated_member_use
+warning - The value of the field '_cardBg' isn't used - lib\widgets\touring\map_picker_sheet.dart:85:22 - unused_field
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\widgets\touring\map_picker_sheet.dart:118:11 - deprecated_member_use
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\widgets\touring\map_picker_sheet.dart:182:9 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\map_picker_sheet.dart:422:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\map_picker_sheet.dart:482:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\map_picker_sheet.dart:588:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_bottom_sheet.dart:149:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_bottom_sheet.dart:207:45 - deprecated_member_use
+warning - Unused import: 'dart:math' - lib\widgets\touring\member_marker.dart:1:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_marker.dart:139:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_marker.dart:148:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_marker.dart:219:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_marker.dart:240:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\member_marker.dart:241:36 - deprecated_member_use
+   info - Unnecessary use of string interpolation - lib\widgets\touring\member_marker.dart:245:17 - unnecessary_string_interpolations
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\navigation_bottom_panel.dart:159:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\navigation_bottom_panel.dart:173:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\navigation_top_card.dart:42:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\navigation_top_card.dart:71:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\navigation_top_card.dart:124:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\room_info_sheet.dart:51:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\touring\scale_widget.dart:15:29 - deprecated_member_use
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\widgets\touring\tabs\tab_chat_widget.dart:198:28 - sized_box_for_whitespace
+warning - Unused import: '../../../providers/user_provider.dart' - lib\widgets\touring\tabs\tab_gallery_widget.dart:6:8 - unused_import
+warning - The value of the field '_white' isn't used - lib\widgets\touring\tabs\tab_gallery_widget.dart:19:22 - unused_field
+warning - The value of the field '_primaryRed' isn't used - lib\widgets\touring\tabs\tab_gallery_widget.dart:21:22 - unused_field
+warning - Unused import: '../../../providers/providers.dart' - lib\widgets\touring\tabs\tab_members_widget.dart:8:8 - unused_import
+warning - The value of the field '_white' isn't used - lib\widgets\touring\tabs\tab_route_widget.dart:21:22 - unused_field
+warning - Dead code - lib\widgets\touring\tabs\tab_route_widget.dart:75:23 - dead_code
+
+114 issues found. (ran in 21.8s)

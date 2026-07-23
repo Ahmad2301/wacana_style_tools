@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../config/constants.dart';
 import '../../config/firestore_fields.dart';
 import '../../providers/live_location_provider.dart';
-import '../../providers/providers.dart';
 import '../../services/live_location_service.dart';
 
 /// Smart Convoy Overview Sheet
@@ -116,7 +115,6 @@ class ConvoyOverviewSheet extends ConsumerWidget {
                   Map<String, dynamic>? frontMember;
                   Map<String, dynamic>? backMember;
                   double maxDistance = 0;
-                  double totalDistance = 0;
                   int offRouteCount = 0;
                   int stoppedCount = 0;
                   List<Map<String, dynamic>> leftBehind = [];
@@ -147,7 +145,6 @@ class ConvoyOverviewSheet extends ConsumerWidget {
                           lat2: lat,
                           lon2: lng,
                         );
-                        totalDistance += dist;
                         if (dist > maxDistance) maxDistance = dist;
 
                         // Check if member is off route
@@ -206,7 +203,7 @@ class ConvoyOverviewSheet extends ConsumerWidget {
                             icon: Icons.arrow_upward_rounded,
                             iconColor: Colors.green,
                             label: 'Paling Depan',
-                            member: frontMember!,
+                            member: frontMember,
                           ),
                         const SizedBox(height: 8),
                         if (backMember != null)
@@ -214,7 +211,7 @@ class ConvoyOverviewSheet extends ConsumerWidget {
                             icon: Icons.arrow_downward_rounded,
                             iconColor: Colors.orange,
                             label: 'Paling Belakang',
-                            member: backMember!,
+                            member: backMember,
                           ),
                         const SizedBox(height: 16),
                       ],

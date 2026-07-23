@@ -22,7 +22,6 @@ class CreateTouringScreen extends ConsumerStatefulWidget {
 class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
-  final _descriptionController = TextEditingController();
   final _destinationController = TextEditingController();
   final _meetingPointController = TextEditingController();
 
@@ -40,10 +39,6 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
   double? _destLng;
   String _destAddress = '';
 
-  // Date & Time
-  DateTime? _selectedDate;
-  TimeOfDay? _selectedTime;
-
   static const Color _primaryRed = Color(0xFFE53935);
   static const Color _white = Colors.white;
   static const Color _cardBg = Color(0xFFF5F5F5);
@@ -53,7 +48,6 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
   @override
   void dispose() {
     _titleController.dispose();
-    _descriptionController.dispose();
     _destinationController.dispose();
     _meetingPointController.dispose();
     super.dispose();
@@ -106,32 +100,6 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
     }
   }
 
-  Future<void> _pickDate() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: _selectedDate ?? DateTime.now().add(const Duration(days: 1)),
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
-      helpText: 'Pilih Tanggal Touring',
-    );
-
-    if (date != null && mounted) {
-      setState(() => _selectedDate = date);
-    }
-  }
-
-  Future<void> _pickTime() async {
-    final time = await showTimePicker(
-      context: context,
-      initialTime: _selectedTime ?? const TimeOfDay(hour: 7, minute: 0),
-      helpText: 'Pilih Jam Berangkat',
-    );
-
-    if (time != null && mounted) {
-      setState(() => _selectedTime = time);
-    }
-  }
-
   Future<void> _createTouring() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -140,6 +108,18 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Silakan pilih Meeting Point di peta'),
+            backgroundColor: _primaryRed,
+          ),
+        );
+      }
+      return;
+    }
+
+    if (_destLat == null || _destLng == null) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Silakan pilih Tujuan di peta'),
             backgroundColor: _primaryRed,
           ),
         );
@@ -173,44 +153,23 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
         }
       } while (await firestore.isInviteCodeTaken(inviteCode));
 
-      // Build date/departure
-      Timestamp? dateTs;
-      Timestamp? departureTs;
-
-      if (_selectedDate != null) {
-        dateTs = Timestamp.fromDate(_selectedDate!);
-      }
-
-      if (_selectedDate != null && _selectedTime != null) {
-        final departure = DateTime(
-          _selectedDate!.year,
-          _selectedDate!.month,
-          _selectedDate!.day,
-          _selectedTime!.hour,
-          _selectedTime!.minute,
-        );
-        departureTs = Timestamp.fromDate(departure);
-      }
-
+      // Touring langsung LIVE saat dibuat
       final touringData = <String, dynamic>{
         FirestoreFields.title: _titleController.text.trim(),
-        FirestoreFields.description: _descriptionController.text.trim(),
         FirestoreFields.destination: _destinationController.text.trim(),
         FirestoreFields.meetingPoint: _meetingPointController.text.trim(),
         FirestoreFields.meetingPointGeo: GeoPoint(_meetingLat!, _meetingLng!),
         if (_destLat != null && _destLng != null)
           FirestoreFields.destinationGeo: GeoPoint(_destLat!, _destLng!),
         FirestoreFields.ownerUid: uid,
-        FirestoreFields.status: FirestoreFields.statusPlanning,
+        FirestoreFields.status: FirestoreFields.statusOngoing, // LIVE
         FirestoreFields.visibility: _isPrivate
             ? FirestoreFields.visibilityPrivate
             : FirestoreFields.visibilityPublic,
         FirestoreFields.startTime: firestore.serverTimestamp,
-        if (dateTs != null) FirestoreFields.date: dateTs,
-        if (departureTs != null) FirestoreFields.departureTime: departureTs,
         FirestoreFields.maxMembers: _maxMembers,
         FirestoreFields.inviteCode: inviteCode,
-        FirestoreFields.isLiveActive: false,
+        FirestoreFields.isLiveActive: true, // Langsung aktif
         FirestoreFields.members: 0,
         FirestoreFields.createdAt: firestore.serverTimestamp,
       };
@@ -258,7 +217,8 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 8),
-                // Nama Touring
+
+                // 1. Nama Touring
                 _buildTextField(
                   controller: _titleController,
                   label: 'Nama Touring',
@@ -270,17 +230,7 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Deskripsi
-                _buildTextField(
-                  controller: _descriptionController,
-                  label: 'Deskripsi (opsional)',
-                  hint: 'Cerita singkat tentang touring ini',
-                  icon: Icons.description_outlined,
-                  maxLines: 3,
-                ),
-                const SizedBox(height: 16),
-
-                // Meeting Point - Map Picker
+                // 2. Meeting Point
                 _buildMapPickerField(
                   label: 'Meeting Point',
                   hint: 'Ketuk untuk pilih lokasi di peta',
@@ -290,7 +240,7 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Destination - Search Location
+                // 3. Destination
                 _buildMapPickerField(
                   label: 'Tujuan',
                   hint: 'Cari lokasi tujuan (contoh: Pantai Widuri)',
@@ -300,23 +250,15 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Date picker
-                _buildDateField(),
-                const SizedBox(height: 16),
-
-                // Time picker
-                _buildTimeField(),
-                const SizedBox(height: 16),
-
-                // Visibility
-                _buildVisibilityToggle(),
-                const SizedBox(height: 16),
-
-                // Max members
+                // 4. Maksimal Peserta
                 _buildMemberCountSelector(),
+                const SizedBox(height: 16),
+
+                // 5. Visibility
+                _buildVisibilityToggle(),
                 const SizedBox(height: 32),
 
-                // Submit button
+                // 6. Tombol Buat Touring
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -481,104 +423,6 @@ class _CreateTouringScreenState extends ConsumerState<CreateTouringScreen> {
                     size: 18,
                   ),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDateField() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Tanggal',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: _textDark,
-          ),
-        ),
-        const SizedBox(height: 8),
-        InkWell(
-          onTap: _pickDate,
-          borderRadius: BorderRadius.circular(14),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: _cardBg,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.calendar_today_rounded,
-                  color: _textLight,
-                  size: 20,
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  _selectedDate != null
-                      ? '${_selectedDate!.day}/${_selectedDate!.month}/${_selectedDate!.year}'
-                      : 'Pilih tanggal',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: _selectedDate != null ? _textDark : _textLight,
-                  ),
-                ),
-                const Spacer(),
-                const Icon(Icons.arrow_drop_down_rounded, color: _textLight),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTimeField() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Jam Berangkat',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: _textDark,
-          ),
-        ),
-        const SizedBox(height: 8),
-        InkWell(
-          onTap: _pickTime,
-          borderRadius: BorderRadius.circular(14),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: _cardBg,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.access_time_rounded,
-                  color: _textLight,
-                  size: 20,
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  _selectedTime != null
-                      ? '${_selectedTime!.hour.toString().padLeft(2, '0')}:${_selectedTime!.minute.toString().padLeft(2, '0')}'
-                      : 'Pilih jam berangkat',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: _selectedTime != null ? _textDark : _textLight,
-                  ),
-                ),
-                const Spacer(),
-                const Icon(Icons.arrow_drop_down_rounded, color: _textLight),
               ],
             ),
           ),

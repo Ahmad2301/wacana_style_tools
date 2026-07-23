@@ -46,14 +46,25 @@ dependencies:
 
   # Maps & Location (OpenStreetMap - free, no API key)
   flutter_map: ^7.0.2
+  flutter_map_animations: ^0.7.0
   latlong2: ^0.9.1
   geolocator: ^13.0.2
+  flutter_compass: ^0.8.1
 
   # QR Code
   qr_flutter: ^4.1.0
 
-  # HTTP (for Nominatim API)
+  # HTTP (for Nominatim API, OSRM, Photon)
   http: ^1.2.1
+
+  # Voice Navigation
+  flutter_tts: ^4.2.2
+
+  # Animation
+  flutter_animate: ^4.5.2
+
+  # Connectivity
+  connectivity_plus: ^6.1.4
 
 dev_dependencies:
   flutter_test:

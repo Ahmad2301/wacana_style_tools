@@ -79,12 +79,6 @@ class RoomInfoSheet extends ConsumerWidget {
 
                   final visibility =
                       data[FirestoreFields.visibility] as String?;
-                  final date =
-                      (data[FirestoreFields.date] as dynamic)?.toDate()
-                          as DateTime?;
-                  final departureTime =
-                      (data[FirestoreFields.departureTime] as dynamic)?.toDate()
-                          as DateTime?;
 
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,17 +87,6 @@ class RoomInfoSheet extends ConsumerWidget {
                         icon: Icons.route_rounded,
                         label: 'Nama',
                         value: data[FirestoreFields.title] as String? ?? '-',
-                      ),
-                      _buildInfoRow(
-                        icon: Icons.description_outlined,
-                        label: 'Deskripsi',
-                        value: () {
-                          final desc =
-                              data[FirestoreFields.description] as String?;
-                          return (desc != null && desc.isNotEmpty)
-                              ? desc
-                              : 'Tidak ada deskripsi';
-                        }(),
                       ),
                       _buildInfoRow(
                         icon: Icons.location_on_outlined,
@@ -118,19 +101,6 @@ class RoomInfoSheet extends ConsumerWidget {
                             data[FirestoreFields.meetingPoint] as String? ??
                             '-',
                       ),
-                      if (date != null)
-                        _buildInfoRow(
-                          icon: Icons.calendar_today_rounded,
-                          label: 'Tanggal',
-                          value: '${date.day}/${date.month}/${date.year}',
-                        ),
-                      if (departureTime != null)
-                        _buildInfoRow(
-                          icon: Icons.access_time_rounded,
-                          label: 'Jam Berangkat',
-                          value:
-                              '${departureTime.hour.toString().padLeft(2, '0')}:${departureTime.minute.toString().padLeft(2, '0')}',
-                        ),
                       _buildInfoRow(
                         icon: Icons.vpn_key_rounded,
                         label: 'Kode Touring',

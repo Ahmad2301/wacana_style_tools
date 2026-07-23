@@ -38,8 +38,6 @@ class TabInfoWidget extends ConsumerWidget {
         }
 
         final title = (data[FirestoreFields.title] ?? '-').toString();
-        final description = (data[FirestoreFields.description] ?? '')
-            .toString();
         final meetingPoint = (data[FirestoreFields.meetingPoint] ?? '-')
             .toString();
         final destination = (data[FirestoreFields.destination] ?? '-')
@@ -49,12 +47,6 @@ class TabInfoWidget extends ConsumerWidget {
         final visibility = (data[FirestoreFields.visibility] ?? '').toString();
         final maxMembers = (data[FirestoreFields.maxMembers] ?? 20) as int;
         final memberCount = (data[FirestoreFields.members] ?? 0) as int;
-
-        final date =
-            (data[FirestoreFields.date] as dynamic)?.toDate() as DateTime?;
-        final departureTime =
-            (data[FirestoreFields.departureTime] as dynamic)?.toDate()
-                as DateTime?;
 
         final inviteLink =
             '${AppConstants.appScheme}://${AppConstants.joinPath}/$inviteCode';
@@ -117,30 +109,12 @@ class TabInfoWidget extends ConsumerWidget {
 
               // Info cards
               _buildInfoCard(Icons.route_rounded, 'Nama', title),
-              if (description.isNotEmpty)
-                _buildInfoCard(
-                  Icons.description_outlined,
-                  'Deskripsi',
-                  description,
-                ),
               _buildInfoCard(
                 Icons.place_rounded,
                 'Meeting Point',
                 meetingPoint,
               ),
               _buildInfoCard(Icons.location_on_rounded, 'Tujuan', destination),
-              if (date != null)
-                _buildInfoCard(
-                  Icons.calendar_today_rounded,
-                  'Tanggal',
-                  '${date.day}/${date.month}/${date.year}',
-                ),
-              if (departureTime != null)
-                _buildInfoCard(
-                  Icons.access_time_rounded,
-                  'Jam Berangkat',
-                  '${departureTime.hour.toString().padLeft(2, '0')}:${departureTime.minute.toString().padLeft(2, '0')}',
-                ),
               _buildInfoCard(
                 Icons.people_rounded,
                 'Anggota',

@@ -82,7 +82,6 @@ class _MapPickerSheetState extends State<MapPickerSheet> {
 
   static const Color _primaryRed = Color(0xFFE53935);
   static const Color _white = Colors.white;
-  static const Color _cardBg = Color(0xFFF5F5F5);
   static const Color _textDark = Color(0xFF212121);
   static const Color _textLight = Color(0xFF757575);
 

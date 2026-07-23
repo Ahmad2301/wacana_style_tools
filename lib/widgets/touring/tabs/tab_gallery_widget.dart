@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../config/firestore_fields.dart';
 import '../../../providers/providers.dart';
-import '../../../providers/user_provider.dart';
 
 /// Tab Galeri — Foto Touring
 ///
@@ -16,9 +15,7 @@ class TabGalleryWidget extends ConsumerWidget {
 
   const TabGalleryWidget({super.key, required this.touringId});
 
-  static const Color _white = Colors.white;
   static const Color _textLight = Color(0xFF757575);
-  static const Color _primaryRed = Color(0xFFE53935);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

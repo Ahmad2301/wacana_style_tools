@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +11,6 @@ import '../../providers/live_location_provider.dart';
 import '../../providers/providers.dart';
 import '../../providers/touring_room_provider.dart';
 import '../../providers/user_provider.dart';
-import '../../services/live_location_service.dart';
 import '../../widgets/touring/member_marker.dart';
 import '../../widgets/touring/member_bottom_sheet.dart';
 import '../../widgets/touring/sheet/draggable_touring_sheet.dart';
@@ -21,7 +18,6 @@ import '../../widgets/touring/map/map_controls.dart';
 import '../../widgets/touring/dialogs/invite_menu_sheet.dart';
 import '../../widgets/touring/dialogs/checkpoint_sheet.dart';
 import '../../widgets/touring/room_info_sheet.dart';
-import '../../widgets/touring/convoy_overview_sheet.dart';
 
 class TouringRoomScreen extends ConsumerStatefulWidget {
   final String touringId;
@@ -35,7 +31,6 @@ class TouringRoomScreen extends ConsumerStatefulWidget {
 class _TouringRoomScreenState extends ConsumerState<TouringRoomScreen> {
   final MapController _mapController = MapController();
   LatLng? _currentPosition;
-  bool _isLiveActive = false;
   int _currentMapLayer = 0;
 
   static const Color _primaryRed = Color(0xFFE53935);
@@ -66,8 +61,6 @@ class _TouringRoomScreenState extends ConsumerState<TouringRoomScreen> {
       uid: uid,
     );
 
-    setState(() => _isLiveActive = true);
-
     final firestore = ref.read(firestoreServiceProvider);
     firestore.updateTouring(
       touringId: widget.touringId,
@@ -81,7 +74,6 @@ class _TouringRoomScreenState extends ConsumerState<TouringRoomScreen> {
   void _stopLiveLocation() {
     final locationNotifier = ref.read(locationUpdateNotifierProvider.notifier);
     locationNotifier.stopLocationUpdates();
-    setState(() => _isLiveActive = false);
 
     final uid = ref.read(currentUidProvider);
     if (uid != null) {
@@ -250,19 +242,6 @@ class _TouringRoomScreenState extends ConsumerState<TouringRoomScreen> {
           final lng = (member[FirestoreFields.longitude] as num).toDouble();
           _centerToMember(lat, lng);
         },
-      ),
-    );
-  }
-
-  void _showConvoyOverview() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => ConvoyOverviewSheet(
-        touringId: widget.touringId,
-        currentLat: _currentPosition?.latitude,
-        currentLng: _currentPosition?.longitude,
       ),
     );
   }

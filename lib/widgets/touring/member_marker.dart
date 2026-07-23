@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 
 import '../../config/firestore_fields.dart';
@@ -242,7 +240,7 @@ class _MemberMarkerState extends State<MemberMarker>
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                '${speed.toStringAsFixed(0)}',
+                speed.toStringAsFixed(0),
                 style: const TextStyle(
                   fontSize: 7,
                   fontWeight: FontWeight.bold,
